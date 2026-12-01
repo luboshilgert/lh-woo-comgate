@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e92542a522a7fdc09992659b6f9737b1",
+    "content-hash": "bb0ebef605ec82a90e43ab4caf61420c",
     "packages": [
         {
             "name": "comgate/sdk",
-            "version": "v1.8.0",
+            "version": "v1.9.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/comgate-payments/sdk-php.git",
-                "reference": "c5eaa4d5f4e32886be2dade5d4249069051af938"
+                "reference": "5054d26c4eae6f6da21b4c4d1d526b3f2e0c3867"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/comgate-payments/sdk-php/zipball/c5eaa4d5f4e32886be2dade5d4249069051af938",
-                "reference": "c5eaa4d5f4e32886be2dade5d4249069051af938",
+                "url": "https://api.github.com/repos/comgate-payments/sdk-php/zipball/5054d26c4eae6f6da21b4c4d1d526b3f2e0c3867",
+                "reference": "5054d26c4eae6f6da21b4c4d1d526b3f2e0c3867",
                 "shasum": ""
             },
             "require": {
@@ -74,22 +74,22 @@
             ],
             "support": {
                 "issues": "https://github.com/comgate-payments/sdk-php/issues",
-                "source": "https://github.com/comgate-payments/sdk-php/tree/v1.8.0"
+                "source": "https://github.com/comgate-payments/sdk-php/tree/v1.9.3"
             },
-            "time": "2026-01-08T07:22:41+00:00"
+            "time": "2026-10-26T08:47:06+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
-            "version": "v3.1.3",
+            "version": "v3.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/paragonie/constant_time_encoding.git",
-                "reference": "d5b01a39b3415c2cd581d3bd3a3575c1ebbd8e77"
+                "reference": "ceed38ba49d98b85808edfc4f04750ff61eb9739"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paragonie/constant_time_encoding/zipball/d5b01a39b3415c2cd581d3bd3a3575c1ebbd8e77",
-                "reference": "d5b01a39b3415c2cd581d3bd3a3575c1ebbd8e77",
+                "url": "https://api.github.com/repos/paragonie/constant_time_encoding/zipball/ceed38ba49d98b85808edfc4f04750ff61eb9739",
+                "reference": "ceed38ba49d98b85808edfc4f04750ff61eb9739",
                 "shasum": ""
             },
             "require": {
@@ -145,7 +145,7 @@
                 "issues": "https://github.com/paragonie/constant_time_encoding/issues",
                 "source": "https://github.com/paragonie/constant_time_encoding"
             },
-            "time": "2025-09-24T15:06:41+00:00"
+            "time": "2026-11-18T13:55:22+00:00"
         },
         {
             "name": "paragonie/random_compat",
@@ -199,16 +199,16 @@
         },
         {
             "name": "phpseclib/phpseclib",
-            "version": "3.0.57",
+            "version": "3.0.59",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpseclib/phpseclib.git",
-                "reference": "d17e0ddaeaf6f22f7e007cbb437d78792fe2a0e4"
+                "reference": "527959f6f26591d532c07cf1c426585ef7279fa9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/d17e0ddaeaf6f22f7e007cbb437d78792fe2a0e4",
-                "reference": "d17e0ddaeaf6f22f7e007cbb437d78792fe2a0e4",
+                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/527959f6f26591d532c07cf1c426585ef7279fa9",
+                "reference": "527959f6f26591d532c07cf1c426585ef7279fa9",
                 "shasum": ""
             },
             "require": {
@@ -289,7 +289,7 @@
             ],
             "support": {
                 "issues": "https://github.com/phpseclib/phpseclib/issues",
-                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.57"
+                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.59"
             },
             "funding": [
                 {
@@ -305,7 +305,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-26T12:13:21+00:00"
+            "time": "2026-11-20T07:39:42+00:00"
         },
         {
             "name": "psr/http-message",
