@@ -13,7 +13,7 @@
     "prefer-stable": true,
     "require": {
         "comgate/sdk": "~1.8.0",
-        "yahnis-elsts/plugin-update-checker": "^5.7"
+        "yahnis-elsts/plugin-update-checker": "^6.0"
     },
     "autoload": {
         "psr-4": {
