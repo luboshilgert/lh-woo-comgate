@@ -2,7 +2,7 @@
 
 namespace LHWooComgate\Base;
 
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 /**
  * Offers plugin updates from GitHub Releases in Dashboard > Updates.

@@ -146,11 +146,12 @@ class ComgateGatewayPayment {
             exit;
         }
 
-        $data = wp_unslash($_POST);
+        $data = $this->read_notification_data();
         $this->logger->debug('handle_notify: payload=' . wp_json_encode($data));
 
         try {
-            $notification = PaymentNotification::createFrom($data);
+            // Read inside the try: the SDK getter throws a TypeError when transId is not a string.
+            $transId = $this->normalize_trans_id(PaymentNotification::createFrom($data)->getTransactionId());
         } catch (\Throwable $exception) {
             $this->logger->warning('handle_notify: unable to parse payload: ' . $exception->getMessage());
             status_header(400);
@@ -158,7 +159,6 @@ class ComgateGatewayPayment {
             exit;
         }
 
-        $transId = $this->normalize_trans_id($notification->getTransactionId());
         if ($transId === null) {
             $this->logger->warning('handle_notify: notification without a valid transaction identifier');
             status_header(400);
@@ -207,6 +207,22 @@ class ComgateGatewayPayment {
         status_header(200);
         echo 'OK';
         exit;
+    }
+
+    /**
+     * Reads the notification fields from the form data or the JSON body.
+     *
+     * @return array<string, mixed>
+     */
+    private function read_notification_data() {
+        // Payments created through API v1.0 (plugin up to 1.1.0) still notify with form data, v2.0 sends JSON.
+        if (!empty($_POST)) {
+            return wp_unslash($_POST);
+        }
+
+        $data = json_decode((string) file_get_contents('php://input'), true);
+
+        return is_array($data) ? $data : [];
     }
 
     /**

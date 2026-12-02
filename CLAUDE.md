@@ -8,7 +8,7 @@ A WooCommerce payment gateway plugin (`LH Woo Comgate`) that adds Comgate card p
 
 ## Commands
 
-- `composer install` - download dependencies into `vendor/` (gitignored): the Comgate SDK (`comgate/sdk` from Packagist, pinned to `~1.8.0`) and Plugin Update Checker. If the GitHub API rate limit is hit, supply a personal access token to Composer (see `readme.md`).
+- `composer install` - download dependencies into `vendor/` (gitignored): the Comgate SDK (`comgate/sdk` from Packagist, pinned to `~1.9.3`) and Plugin Update Checker. If the GitHub API rate limit is hit, supply a personal access token to Composer (see `readme.md`).
 - `composer dump-autoload` - regenerate the PSR-4 autoloader after adding classes under `src/`.
 
 There is no build step, linter config, or test suite in this repo.
@@ -43,7 +43,7 @@ Plugin Update Checker compares the header version inside the ZIP, so tag and hea
 
 **Callback endpoints (registered via `woocommerce_api_*`):**
 - Return URL: `<site>/wc-api/lh_woo_comgate_return` - user redirected back here after payment; verifies status and redirects to the order-received page.
-- Notify URL: `<site>/wc-api/lh_woo_comgate_notify` - server-to-server status notification; responds with HTTP status codes Comgate expects (`200 OK`, `400`, `404`, `500`, `502`, `503`), with a fixed body - never an exception message.
+- Notify URL: `<site>/wc-api/lh_woo_comgate_notify` - server-to-server status notification; reads a JSON body (payments created through API v2.0, SDK 1.9+) or form data (v1.0); responds with HTTP status codes Comgate expects (`200 OK`, `400`, `404`, `500`, `502`, `503`), with a fixed body - never an exception message.
 
 **Order ↔ transaction mapping:** the Comgate transaction id is stored on the order as meta `_lh_woo_comgate_trans_id`. Lookups use `find_order_by_transaction()` (by that meta) with a fallback to `find_order_by_reference()` (Comgate `refId` = WooCommerce order id). A transaction found only by refId, or on an order that has since switched to another gateway, is a **stale transaction**: `handle_stale_transaction()` never changes the order state, it only adds a note when such a transaction was paid. A refId-only match is trusted for that note only when the order still uses this gateway and the amount matches, since another shop on the same merchant account can reuse the order number.
 
